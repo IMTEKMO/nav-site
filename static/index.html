@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>系统导航</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <section>
+          <p class="eyebrow">System Navigator</p>
+          <h1 class="site-heading">
+            <span id="siteIcon" class="site-heading-icon" data-icon="layout-dashboard"></span>
+            <span id="siteTitle">系统导航</span>
+          </h1>
+        </section>
+        <div class="top-actions">
+          <a class="admin-link" href="/admin.html">配置后台</a>
+          <div class="search-wrap">
+            <span data-icon="search"></span>
+            <input id="searchInput" type="search" placeholder="搜索系统名称、分组或说明" autocomplete="off" />
+          </div>
+        </div>
+      </header>
+
+      <nav id="categoryTabs" class="tabs" aria-label="系统分组"></nav>
+
+      <section class="content-head">
+        <div>
+          <h2 id="currentTitle">全部入口</h2>
+          <p id="currentMeta">正在读取配置...</p>
+        </div>
+      </section>
+
+      <section id="systemGrid" class="grid" aria-live="polite"></section>
+      <section id="statePanel" class="state-panel" hidden></section>
+    </main>
+
+    <script src="/icons.js?v=20260618-settings-icon"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

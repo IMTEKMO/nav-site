@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录 - 系统导航</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="login-shell">
+      <form id="loginForm" class="login-panel">
+        <p class="eyebrow">Navigator Admin</p>
+        <h1>后台登录</h1>
+        <label>
+          <span>账号</span>
+          <input id="usernameInput" autocomplete="username" required />
+        </label>
+        <label>
+          <span>密码</span>
+          <input id="passwordInput" type="password" autocomplete="current-password" required />
+        </label>
+        <button class="primary-btn" type="submit">登录</button>
+        <p id="loginStatus" class="status-text" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <script src="/login.js"></script>
+  </body>
+</html>

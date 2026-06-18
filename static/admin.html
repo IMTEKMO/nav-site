@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>配置后台 - 系统导航</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell admin-shell">
+      <header class="topbar admin-topbar">
+        <section>
+          <p class="eyebrow">Navigator Admin</p>
+          <h1 class="admin-heading">
+            <span class="admin-heading-icon" data-icon="settings"></span>
+            <span>配置后台</span>
+          </h1>
+        </section>
+        <div class="top-actions">
+          <a class="admin-link" href="/">返回导航</a>
+          <button id="logoutBtn" class="admin-link admin-link-button" type="button">退出登录</button>
+        </div>
+      </header>
+
+      <section class="admin-console">
+        <nav class="admin-section-tabs" aria-label="后台配置菜单">
+          <button class="side-nav-item" type="button" data-section="systems" aria-selected="true">
+            <span data-icon="layout-dashboard"></span>
+            <strong>系统入口</strong>
+          </button>
+          <button class="side-nav-item" type="button" data-section="categories" aria-selected="false">
+            <span data-icon="layers"></span>
+            <strong>分组 Tab</strong>
+          </button>
+          <button class="side-nav-item" type="button" data-section="site" aria-selected="false">
+            <span data-icon="settings"></span>
+            <strong>前台设置</strong>
+          </button>
+        </nav>
+
+        <section class="admin-main">
+          <section class="admin-section is-active" data-panel="systems">
+            <div class="section-head">
+              <div>
+                <h2>系统入口</h2>
+                <p id="adminMeta">正在读取配置...</p>
+              </div>
+              <button id="resetBtn" class="ghost-btn" type="button">新建入口</button>
+            </div>
+
+            <div class="systems-workbench">
+              <section class="admin-list-panel">
+                <div id="adminList" class="admin-list"></div>
+              </section>
+
+              <form id="systemForm" class="config-form">
+                <div class="form-head">
+                  <div>
+                    <h2 id="formTitle">新增系统入口</h2>
+                    <p id="formHint">配置后会直接写入 SQLite 数据库</p>
+                  </div>
+                </div>
+
+                <input id="systemId" type="hidden" />
+
+                <label>
+                  <span>系统名称</span>
+                  <input id="nameInput" name="name" required placeholder="例如：数据看板" />
+                </label>
+
+                <div class="form-grid">
+                  <label>
+                    <span>分组 Tab</span>
+                    <select id="categoryInput" name="category" required></select>
+                  </label>
+                  <label>
+                    <span>标签</span>
+                    <input id="tagInput" name="tag" placeholder="例如：BI / 常用 / 运维" />
+                  </label>
+                </div>
+
+                <label>
+                  <span>系统入口地址</span>
+                  <input id="urlInput" name="url" required placeholder="https://example.com/app" />
+                </label>
+
+                <label>
+                  <span>描述</span>
+                  <textarea id="descriptionInput" name="description" rows="3" placeholder="一句话说明这个系统的用途"></textarea>
+                </label>
+
+                <div class="form-grid">
+                  <label>
+                    <span>图标</span>
+                    <input id="iconInput" name="icon" required placeholder="layout-dashboard" />
+                  </label>
+                  <label>
+                    <span>排序</span>
+                    <input id="sortInput" name="sort_order" type="number" min="0" step="1" value="100" />
+                  </label>
+                </div>
+
+                <div class="icon-library-head">
+                  <span>图标库</span>
+                  <input id="iconSearchInput" type="search" placeholder="搜索图标名称" />
+                </div>
+                <div id="iconChooser" class="icon-chooser" aria-label="常用图标"></div>
+
+                <div class="form-actions">
+                  <button class="primary-btn" type="submit">保存配置</button>
+                  <button id="deleteBtn" class="danger-btn" type="button" hidden>删除入口</button>
+                </div>
+
+                <p id="statusText" class="status-text" aria-live="polite"></p>
+              </form>
+            </div>
+          </section>
+
+          <section class="admin-section" data-panel="categories">
+            <div class="section-head">
+              <div>
+                <h2>分组 Tab 字典</h2>
+                <p id="categoryMeta">正在读取分组...</p>
+              </div>
+              <button id="categoryResetBtn" class="ghost-btn" type="button">新建分组</button>
+            </div>
+
+            <form id="categoryForm" class="category-editor">
+              <input id="categoryId" type="hidden" />
+              <label>
+                <span>分组名称</span>
+                <input id="categoryNameInput" required placeholder="例如：数据平台" />
+              </label>
+              <label>
+                <span>排序</span>
+                <input id="categorySortInput" type="number" min="0" step="1" value="100" placeholder="排序" />
+              </label>
+              <button class="primary-btn" type="submit">保存分组</button>
+            </form>
+
+            <div id="categoryList" class="category-list"></div>
+            <p id="categoryStatus" class="status-text" aria-live="polite"></p>
+          </section>
+
+          <section class="admin-section" data-panel="site">
+            <div class="section-head">
+              <div>
+                <h2>前台设置</h2>
+                <p>配置前台导航页显示名称</p>
+              </div>
+            </div>
+
+            <form id="siteConfigForm" class="site-config-form">
+              <label>
+                <span>前台导航名称</span>
+                <input id="siteTitleInput" required placeholder="例如：企业系统导航" />
+              </label>
+              <label>
+                <span>前台导航图标</span>
+                <input id="siteIconInput" required placeholder="layout-dashboard" />
+              </label>
+              <button class="primary-btn" type="submit">保存设置</button>
+              <p id="siteConfigStatus" class="status-text" aria-live="polite"></p>
+            </form>
+            <div class="site-icon-library">
+              <div class="icon-library-head">
+                <span>前台图标库</span>
+                <input id="siteIconSearchInput" type="search" placeholder="搜索图标名称" />
+              </div>
+              <div id="siteIconChooser" class="icon-chooser compact-icon-chooser" aria-label="前台导航图标库"></div>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/icons.js?v=20260618-settings-icon"></script>
+    <script src="/admin.js"></script>
+  </body>
+</html>

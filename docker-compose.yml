@@ -1,0 +1,14 @@
+services:
+  nav-site:
+    build: .
+    container_name: nav-site
+    ports:
+      - "18080:18080"
+    environment:
+      NAV_ADMIN_USER: "admin"
+      NAV_ADMIN_PASSWORD: "admin123"
+      NAV_SITE_PORT: "18080"
+      NAV_DB_PATH: "/data/nav.db"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
